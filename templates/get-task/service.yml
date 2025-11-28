@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}{{ .Values.getTask.serviceName }}
+spec:
+  selector:
+    app: {{ .Release.Name }}gettasktodo
+  ports:
+  - port: {{ .Values.getTask.servicePort }}
+    targetPort: {{ .Values.getTask.containerPort }}

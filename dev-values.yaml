@@ -1,0 +1,41 @@
+addTask:
+  replicas: 3
+  imageName: addtasktodo
+  tag: v1
+  containerPort: 8000
+  hostName: addtasktodo.mano.com
+  serviceName: addtasktodoservice
+  servicePort: 80
+
+deleteTask:
+    replicas: 3
+    imageName: deletetasktodo
+    tag: v1
+    containerPort: 8000
+    hostName: deletetasktodo.mano.com
+    serviceName: deletetasktodoservice
+    servicePort: 80
+
+getTask:
+    replicas: 3
+    imageName: gettasktodo
+    tag: v1
+    containerPort: 8000
+    hostName: gettasktodo.mano.com
+    serviceName: gettasktodoservice
+    servicePort: 80
+
+todoUI:
+    replicas: 3
+    imageName: microtodoui
+    tag: v1
+    containerPort: 80
+    hostName: ui.mano.com
+    serviceName: todouiservice
+    servicePort: 80
+
+
+common:
+  registry: manoclusterregistry.azurecr.io
+  ingressClassName: azure-application-gateway
+

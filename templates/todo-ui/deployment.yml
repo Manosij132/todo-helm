@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}todouideployment
+spec:
+  replicas: {{ .Values.todoUI.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}todoui
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}todoui
+    spec:
+      containers:
+      - name: {{ .Release.Name }}todoui
+        image: {{ .Values.common.registry }}/{{ .Values.todoUI.imageName }}:{{ .Values.todoUI.tag }}
+        ports:
+        - containerPort: {{ .Values.todoUI.containerPort }}

@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}deletetasktododeployment
+spec:
+  replicas: {{ .Values.deleteTask.replicas}}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}deletetasktodo
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}deletetasktodo
+    spec:
+      containers:
+      - name: {{ .Release.Name }}deletetasktodo
+        image: {{ .Values.common.registry }}/{{ .Values.deleteTask.imageName }}:{{ .Values.deleteTask.tag }}
+        ports:
+        - containerPort: {{ .Values.deleteTask.containerPort }}

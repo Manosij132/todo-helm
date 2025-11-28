@@ -1,0 +1,18 @@
+kind: Ingress
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: {{ .Release.Name }}gettasktodoingress
+spec:
+  rules:
+    - host: {{ .Values.getTask.hostName }}
+      http:
+        paths:
+          - backend:
+              service:
+                name: {{ .Release.Name }}{{ .Values.getTask.serviceName }}
+                port:
+                  number: {{ .Values.getTask.servicePort }}
+            path: "/"
+            pathType: Prefix
+  ingressClassName: {{ .Values.common.ingressClassName }}
+

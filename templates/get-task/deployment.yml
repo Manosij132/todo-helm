@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}gettasktododeployment
+spec:
+  replicas: {{ .Values.getTask.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}gettasktodo
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}gettasktodo
+    spec:
+      containers:
+      - name: {{ .Release.Name }}gettasktodo
+        image: {{ .Values.common.registry }}/{{ .Values.getTask.imageName }}:{{ .Values.getTask.tag }}
+        ports:
+        - containerPort: {{ .Values.getTask.containerPort }}
